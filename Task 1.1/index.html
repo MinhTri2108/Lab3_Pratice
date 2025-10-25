@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validator</title>
+    <style>
+        .form-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+        
+        input.valid {
+            border-color: #28a745;
+        }
+        
+        input.invalid {
+            border-color: #dc3545;
+        }
+        
+        .error-message {
+            color: #dc3545;
+            font-size: 12px;
+            margin-top: 5px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .error-message.show {
+            opacity: 1;
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s, opacity 0.3s;
+        }
+        
+        button:disabled {
+            background: #0a05a36a;
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Sign Up Form</h2>
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+                <div class="error-message" id="usernameError"></div>
+            </div>
+    
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter email address">
+                <div class="error-message" id="emailError"></div>
+            </div>
+    
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter password">
+                <div class="error-message" id="passwordError"></div>
+            </div>
+    
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password">
+                <div class="error-message" id="confirmPasswordError"></div>
+            </div>
+    
+            <button type="submit" onclick="submitBtn">Sign Up</button>
+        </form>
+    </div>
+
+    <script>
+        // TODO: Implement validation functions
+        const form = document.getElementById('"signupForm"');
+        const usernameInput = document.getElementById("username");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const submitBtn = document.getElementById('submitBtn');
+        
+        function validateUsername() {
+            // TODO: Check length (4-20) and alphanumeric
+            const username = usernameInput.value.trim();
+            const sizeUsername = username.length();
+            if (username === '') {
+                showError(usernameInput, 'Username is required.');
+                return false;
+            } else if (sizeUsername < 4 || sizeUsername > 20) {
+                showError(usernameInput, 'Username must be between 4 and 20 characters.');
+                return false;
+            } else if (!usernameRegex.test(username)) {
+                showError(usernameInput, 'Username can only contain letters and numbers.');
+                return false;
+            } else {
+                clearError(usernameInput);
+                return true;
+            }
+
+        }
+        
+        function validateEmail() {
+            // TODO: Use regex for email validation
+            const email = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === '') {
+                showError(emailInput, 'Email is required.');
+                return false;
+            } else if (!emailRegex.test(email)) {
+                showError(emailInput, 'Email is not valid.');
+                return false;
+            } else {
+                clearError(emailInput);
+                return true;
+            }
+
+        }
+        
+        function validatePassword(){
+            // TODO: Check length >= 8, has uppercase, has number
+            const password = passwordInput.value;
+            if(password.length() < 8){
+                showError(password, 'Password must be strictly greater than 7 characters');
+                return false;
+            } else {
+                const sizePassword = password.size();
+                let countUppercase = 0, countNumber = 0;
+                for(let i = 0; i < sizePassword; ++i){
+                    if(isUpperCase(password.charAt(i))) countUppercase++;
+                    if(isDigit(password.charAt(i))) countNumber++;
+                }
+                if(countNumber < 1){
+                    showError(password, 'Password must be contain at least 1 number')
+                    return false;
+                }
+                else if(countUppercase < 1){
+                    showError(password, 'Password must be contain at least 1 character')
+                    return false;
+                }
+                clearError(usernameInput);
+                return true;
+            }
+            
+        }
+        
+        function validatePasswordMatch(pass1, pass2) {
+            // TODO: Compare passwords
+            const password = passwordInput.value;
+            const confirmPassword = confirmPasswordInput.value;
+            
+            const isPasswordValid = validatePassword();
+
+            if (confirmPassword === '') {
+                showError(confirmPasswordInput, 'Please confirm your password.');
+                return false;
+            } else if (isPasswordValid && password !== confirmPassword) {
+                showError(confirmPasswordInput, 'Passwords do not match.');
+                return false;
+            } else if (!isPasswordValid) {
+                // If main password is not valid, we show an error here too, but the primary fix is the main password.
+                showError(confirmPasswordInput, 'Fix the main password and re-confirm.');
+                return false;
+            } else {
+                clearError(confirmPasswordInput);
+                return true;
+            }
+
+        }
+        
+        function showError(fieldId, message) {
+            // TODO: Display error message
+            const errorDiv = document.getElementById(element.id + 'Error');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+            element.classList.remove('valid');
+            element.classList.add('invalid');
+        }
+        
+        function clearError(fieldId) {
+            // TODO: Clear error message
+            const errorDiv = document.getElementById(element.id + 'Error');
+            errorDiv.textContent = '';
+            errorDiv.classList.remove('show'); 
+            element.classList.remove('invalid');
+            element.classList.add('valid');
+        }
+        
+        function validateForm() {
+            // TODO: Validate all fields and enable/disable submit
+            const isUsernameValid = validateUsername();
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+            const isConfirmPasswordValid = validatePasswordMatch();
+            const isOverallValid = isUsernameValid && isEmailValid && isPasswordValid && isConfirmPasswordValid;
+            
+            submitBtn.disabled = !isOverallValid;
+            
+            return isOverallValid;
+        }
+        
+        // TODO: Add event listeners for real-time validation
+        usernameInput.addEventListener('input', validateForm);
+        emailInput.addEventListener('input', validateForm);
+        passwordInput.addEventListener('input', validateForm);
+        confirmPasswordInput.addEventListener('input', validateForm);
+        
+        validateForm();
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // TODO: Handle form submission
+            const isValid = validateForm();
+            if(isValid){
+                alert('Sign Up Successful!');
+                e.target.reset(); 
+                
+
+                [usernameInput, emailInput, passwordInput, confirmPasswordInput].forEach(input => {
+                    input.classList.remove('valid', 'invalid');
+                });
+                submitBtn.disabled = true;
+            }
+            else {
+                console.log('Form submission failed due to invalid information.')
+            }
+        });
+    </script>
+</body>
+</html>
