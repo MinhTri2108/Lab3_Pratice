@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <title>Shopping Cart</title>
     <style>
-        /* CSS styles provided in the prompt */
         * {
             margin: 0;
             padding: 0;
@@ -37,8 +36,8 @@
             background: red;
             color: white;
             border-radius: 50%;
-            width: 18px; /* Increased size for visibility */
-            height: 18px; /* Increased size for visibility */
+            width: 18px; 
+            height: 18px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -116,16 +115,15 @@
             align-items: center;
             padding: 15px;
             border-bottom: 1px solid #eee;
-            /* Added padding for alignment */
             gap: 15px;
         }
         
         .cart-item .item-details {
-            flex-grow: 1; /* Allows details to take up necessary space */
+            flex-grow: 1; 
         }
         
         .cart-item .item-subtotal {
-            min-width: 60px; /* Ensure subtotal aligns */
+            min-width: 60px; 
             text-align: right;
             font-weight: bold;
         }
@@ -177,29 +175,21 @@
     </div>
 
     <script>
-        // Product data
         const products = [
             { id: 1, name: 'Laptop', price: 999.99, image: '💻' },
             { id: 2, name: 'Smartphone', price: 699.99, image: '📱' },
             { id: 3, name: 'Headphones', price: 199.99, image: '🎧' },
             { id: 4, name: 'Smartwatch', price: 299.99, image: '⌚' }
         ];
-    
-        // Cart array
         let cart = [];
     
-        // --- Core Cart Logic ---
     
-        /** Updates all dynamic parts of the UI (count, total, item list) */
         function updateCartUI() {
             renderCart();
-            // Requirement: Show item count in cart icon
             document.getElementById('cartCount').textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
-            // Requirement: Calculate total price
             document.getElementById('cartTotal').textContent = calculateTotal().toFixed(2);
         }
     
-        /** Requirement: Add to Cart button (increase quantity if exists, add if new) */
         function addToCart(productId) {
             const product = products.find(p => p.id === productId);
             const cartItem = cart.find(item => item.id === productId);
@@ -217,13 +207,11 @@
             updateCartUI();
         }
         
-        /** Requirement: Remove item button */
         function removeFromCart(itemId) {
             cart = cart.filter(item => item.id !== itemId);
             updateCartUI();
         }
         
-        /** Requirement: Increase/decrease quantity buttons */
         function updateQuantity(itemId, change) {
             const cartItem = cart.find(item => item.id === itemId);
     
@@ -239,14 +227,11 @@
             updateCartUI();
         }
         
-        /** Requirement: Calculate total price */
         function calculateTotal() {
             return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
         }
     
-        // --- UI Rendering ---
         
-        /** Requirement: Show at least 4 products with image, name, price, and Add to Cart button */
         function renderProducts() {
             const productsGrid = document.getElementById('productsGrid');
             productsGrid.innerHTML = '';
@@ -265,7 +250,7 @@
             });
         }
         
-        /** Requirement: Display cart items with quantities, subtotal, and controls */
+
         function renderCart() {
             const cartItemsContainer = document.getElementById('cartItems');
             cartItemsContainer.innerHTML = '';
@@ -279,7 +264,6 @@
                 const itemDiv = document.createElement('div');
                 itemDiv.classList.add('cart-item');
                 
-                // Requirement: Calculate subtotal for each item
                 const itemTotal = (item.price * item.quantity).toFixed(2);
     
                 itemDiv.innerHTML = `
@@ -308,7 +292,6 @@
             cartSection.style.display = cartSection.style.display === 'none' ? 'block' : 'none';
         }
         
-        // Initialize the product display when the page loads
         renderProducts();
     </script>
 </body>
